@@ -1,0 +1,59 @@
+name: iOS starter
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/images/**', LICENSE]
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/images/**', LICENSE]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build for iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project UsersAuStarter.xcodeproj -scheme UsersAuStarter -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Launch and capture the starter
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          device=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          def version(name):
+              return tuple(map(int, name.split("-")[1:]))
+          sdk = tuple(map(int, sys.argv[1].split(".")))
+          devices = json.load(sys.stdin)["devices"]
+          runtimes = [r for r in devices if r.startswith("com.apple.CoreSimulator.SimRuntime.iOS-") and version(r) <= sdk]
+          for runtime in sorted(runtimes, key=version, reverse=True):
+              for entry in devices[runtime]:
+                  if entry["name"].startswith("iPhone"):
+                      print(entry["udid"])
+                      raise SystemExit
+          sys.exit("No supported iPhone simulator")
+          ' "$sdk")
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState unplugged --batteryLevel 100
+          xcrun simctl install "$device" "$RUNNER_TEMP/build/Build/Products/Debug-iphonesimulator/UsersAuStarter.app"
+          xcrun simctl launch "$device" au.users.starter.ios
+          sleep 4
+          xcrun simctl io "$device" screenshot "$RUNNER_TEMP/ios-starter.png"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push'
+        with:
+          name: ios-starter-preview
+          path: ${{ runner.temp }}/ios-starter.png
+          if-no-files-found: error

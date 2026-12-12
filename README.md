@@ -1,0 +1,37 @@
+<div align="center">
+
+# Users.au iOS Starter Kit
+
+**A SwiftUI app for Users.au hosted sign-in.**
+
+[Run the app](#run-the-app) · [iOS guide](https://docs.users.au/integrations/ios-client) · [简体中文](https://docs.users.au/zh/integrations/ios-client) · [iOS SDK](https://github.com/Users-au/ios-client)
+
+[![CI](https://img.shields.io/github/actions/workflow/status/Users-au/ios-starter-kit/ci.yml?branch=main&style=flat-square)](https://github.com/Users-au/ios-starter-kit/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+
+</div>
+
+The app opens your Users.au sign-in page in the iOS system authentication sheet. After login it displays the UserInfo profile and lets you refresh or end the session. The Xcode project pins a revision of the official Swift package.
+
+## Run the app
+
+1. Clone the repository and open `UsersAuStarter.xcodeproj` in Xcode 16 or later.
+2. Select the **UsersAuStarter** scheme and an iPhone simulator. Press **Run**.
+3. In Users.au, ask your project administrator to provision a public OAuth authorization-code client. Register the callback exactly as shown below.
+4. In the app, enter your project's primary HTTPS URL and the public client ID. Choose **Sign in**.
+
+```text
+au.users.starter.ios:/oauth/callback
+```
+
+The app remembers the project URL and public client ID. Session tokens are kept in memory. For a real device, select your signing team in Xcode. If you change the callback scheme, update `SignInModel.swift`, `Info.plist`, and the callback registered in Users.au.
+
+## Build and preview
+
+```sh
+xcodebuild -project UsersAuStarter.xcodeproj -scheme UsersAuStarter \
+  -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+```
+
+The [GitHub Actions workflow](https://github.com/Users-au/ios-starter-kit/actions/workflows/ci.yml) builds the app. On `main` it launches the app and captures the initial configuration screen as a workflow artifact.
+
+[MIT license](LICENSE)
