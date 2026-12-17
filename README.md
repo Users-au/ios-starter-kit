@@ -4,7 +4,7 @@
 
 **A SwiftUI app for Users.au hosted sign-in.**
 
-[Run the app](#run-the-app) · [iOS guide](https://docs.users.au/integrations/ios-client) · [简体中文](https://docs.users.au/zh/integrations/ios-client) · [iOS SDK](https://github.com/Users-au/ios-client)
+[Run the app](#run-the-app) · [Preview](#preview) · [iOS guide](https://docs.users.au/integrations/ios-client) · [简体中文](https://docs.users.au/zh/integrations/ios-client) · [iOS SDK](https://github.com/Users-au/ios-client)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Users-au/ios-starter-kit/ci.yml?branch=main&style=flat-square)](https://github.com/Users-au/ios-starter-kit/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -24,6 +24,10 @@ au.users.starter.ios:/oauth/callback
 ```
 
 The app remembers the project URL and public client ID. Session tokens are kept in memory. For a real device, select your signing team in Xcode. If you change the callback scheme, update `SignInModel.swift`, `Info.plist`, and the callback registered in Users.au.
+
+## Preview
+
+<img src="docs/images/starter-app.png" alt="Users.au starter app on an iPhone simulator with project URL, public client ID and sign-in controls" width="320">
 
 ## Build and preview
 
