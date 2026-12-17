@@ -46,7 +46,7 @@ jobs:
           ' "$sdk")
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device" -b
-          xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState unplugged --batteryLevel 100
+          xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState discharging --batteryLevel 100
           xcrun simctl install "$device" "$RUNNER_TEMP/build/Build/Products/Debug-iphonesimulator/UsersAuStarter.app"
           xcrun simctl launch "$device" au.users.starter.ios
           sleep 4
