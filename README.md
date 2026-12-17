@@ -16,14 +16,14 @@ The app opens your Users.au sign-in page in the iOS system authentication sheet.
 
 1. Clone the repository and open `UsersAuStarter.xcodeproj` in Xcode 16 or later.
 2. Select the **UsersAuStarter** scheme and an iPhone simulator. Press **Run**.
-3. In Users.au, ask your project administrator to provision a public OAuth authorization-code client. Register the callback exactly as shown below.
+3. In your Users.au project, open **Connected applications (OAuth)** and create an **iOS** application. Use `au.users.starter.ios` as the Bundle ID and register the callback shown below.
 4. In the app, enter your project's primary HTTPS URL and the public client ID. Choose **Sign in**.
 
 ```text
 au.users.starter.ios:/oauth/callback
 ```
 
-The app remembers the project URL and public client ID. Session tokens are kept in memory. For a real device, select your signing team in Xcode. If you change the callback scheme, update `SignInModel.swift`, `Info.plist`, and the callback registered in Users.au.
+The app remembers the project URL and public client ID. Session tokens are kept in memory. For a real device, select your signing team in Xcode. If you change the target Bundle ID, update the registration in Users.au. If you change the callback scheme, update `SignInModel.swift`, `Info.plist`, and the callback registered in Users.au.
 
 ## Build and preview
 
