@@ -27,6 +27,8 @@ The app remembers the project URL and public client ID. Session tokens are kept 
 
 ## Preview
 
+The screenshot shows project setup. After you enter your issuer and client ID and tap **Sign in**, [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession) presents your hosted login in an iOS system sheet over the app. The sheet closes when sign-in returns to the app.
+
 <img src="docs/images/starter-app.png" alt="Users.au starter app on an iPhone simulator with project URL, public client ID and sign-in controls" width="320">
 
 ## Build and preview
