@@ -143,7 +143,7 @@
         A80000000000000000000001 = {
             isa = XCRemoteSwiftPackageReference;
             repositoryURL = "https://github.com/Users-au/ios-client.git";
-            requirement = { kind = revision; revision = 094988677aa93fa3c965ee851535e090ed179b58; };
+            requirement = { kind = exactVersion; version = 0.1.0; };
         };
 /* End XCRemoteSwiftPackageReference section */
 /* Begin XCSwiftPackageProductDependency section */
