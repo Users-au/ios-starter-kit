@@ -8,6 +8,8 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Users-au/ios-starter-kit/ci.yml?branch=main&style=flat-square)](https://github.com/Users-au/ios-starter-kit/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
+<img src="https://docs.users.au/images/integrations/ios.svg" width="650" alt="iPhone displaying the Users.au system sign-in sheet">
+
 </div>
 
 The app opens your Users.au sign-in page in the iOS system authentication sheet. After login it displays the UserInfo profile and lets you refresh or end the session. The Xcode project pins a revision of the official Swift package.
